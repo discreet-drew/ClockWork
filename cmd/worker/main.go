@@ -1,6 +1,8 @@
 package main
 
 import (
+	"clockwork/internal/queue"
+	"clockwork/internal/store"
 	"context"
 	"log"
 	"os"
@@ -8,8 +10,6 @@ import (
 	"strconv"
 	"syscall"
 	"time"
-	"clockwork/internal/queue"
-	"clockwork/internal/store"
 )
 
 func main() {
@@ -40,7 +40,7 @@ func main() {
 	defer stop()
 
 	log.Printf("clockwork worker pool starting: %d workers", numWorkers)
-	pool.Run(ctx)  
+	pool.Run(ctx)
 	log.Println("worker pool stopped")
 }
 

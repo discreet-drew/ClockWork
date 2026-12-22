@@ -1,11 +1,11 @@
 package main
 
 import (
+	"clockwork/internal/api"
+	"clockwork/internal/store"
 	"log"
 	"net/http"
 	"os"
-	"clockwork/internal/api"
-	"clockwork/internal/store"
 )
 
 func main() {

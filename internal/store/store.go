@@ -1,14 +1,15 @@
 package store
 
 import (
+	"clockwork/internal/job"
 	"context"
 	"database/sql"
 	"encoding/json"
 	"fmt"
 	"time"
+
 	"github.com/google/uuid"
 	"github.com/lib/pq"
-	"clockwork/internal/job"
 )
 
 type Store struct {
@@ -68,7 +69,7 @@ func (s *Store) Claim(ctx context.Context, workerID string, leaseDuration time.D
 	if err != nil {
 		return nil, err
 	}
-	defer tx.Rollback() 
+	defer tx.Rollback()
 
 	const selectQ = `
 		SELECT j.id, j.workflow_id, j.task_name, j.depends_on, j.job_type,
@@ -102,7 +103,7 @@ func (s *Store) Claim(ctx context.Context, workerID string, leaseDuration time.D
 		&j.JobType, &j.Payload, &j.Status, &j.RunAt, &j.Attempts, &j.MaxAttempts,
 		&idKey, &j.CreatedAt, &j.UpdatedAt)
 	if err == sql.ErrNoRows {
-		return nil, nil 
+		return nil, nil
 	}
 	if err != nil {
 		return nil, fmt.Errorf("claim select: %w", err)

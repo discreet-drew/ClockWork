@@ -1,4 +1,5 @@
 package queue
+
 import (
 	"context"
 	"fmt"
@@ -49,7 +50,7 @@ func (p *Pool) loop(ctx context.Context, workerID string) {
 				continue
 			}
 			if j == nil {
-				continue 
+				continue
 			}
 			p.execute(ctx, workerID, j)
 		}

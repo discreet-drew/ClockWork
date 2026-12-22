@@ -1,14 +1,14 @@
 package main
 
 import (
+	"clockwork/internal/leader"
+	"clockwork/internal/scheduler"
+	"clockwork/internal/store"
 	"context"
 	"log"
 	"os"
 	"os/signal"
 	"syscall"
-	"clockwork/internal/leader"
-	"clockwork/internal/scheduler"
-	"clockwork/internal/store"
 )
 
 const electionLockKey = 727100

@@ -1,16 +1,16 @@
 package scheduler
 
 import (
-	"context"
-	"database/sql"
-	"encoding/json"
-	"log"
-	"time"
-	"github.com/google/uuid"
-	"github.com/robfig/cron/v3"
 	"clockwork/internal/job"
 	"clockwork/internal/leader"
 	"clockwork/internal/store"
+	"context"
+	"database/sql"
+	"encoding/json"
+	"github.com/google/uuid"
+	"github.com/robfig/cron/v3"
+	"log"
+	"time"
 )
 
 type CronSchedule struct {
@@ -36,7 +36,7 @@ func New(s *store.Store, e leader.Elector) *Scheduler {
 		Elector:      e,
 		ReapInterval: 10 * time.Second,
 		CronInterval: 15 * time.Second,
-		cronParser: cron.NewParser(cron.Minute | cron.Hour | cron.Dom | cron.Month | cron.Dow),
+		cronParser:   cron.NewParser(cron.Minute | cron.Hour | cron.Dom | cron.Month | cron.Dow),
 	}
 }
 
@@ -45,7 +45,7 @@ func (s *Scheduler) Run(ctx context.Context) error {
 
 	for {
 		if err := s.Elector.Campaign(ctx); err != nil {
-			return err 
+			return err
 		}
 		log.Println("scheduler: became leader, starting cron loop")
 		s.cronLoopWhileLeader(ctx)
@@ -84,7 +84,7 @@ func (s *Scheduler) cronLoopWhileLeader(ctx context.Context) {
 			return
 		case <-ticker.C:
 			if !s.Elector.IsLeader() {
-				return 
+				return
 			}
 			if err := s.evaluateCronSchedules(ctx); err != nil {
 				log.Printf("scheduler: cron evaluation error: %v", err)
@@ -128,7 +128,7 @@ func (s *Scheduler) evaluateCronSchedules(ctx context.Context) error {
 		}
 		next := sched.Next(from)
 		if next.After(now) {
-			continue 
+			continue
 		}
 
 		idKey := cs.Name + "@" + next.Format(time.RFC3339)
